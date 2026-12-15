@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-931-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic9319",
+  "ontologySha256": "abe27bf0c2eff2dbbe6e74fc79d9ab1348c6626bfad8ebe6081892bcdd56fd92",
+  "ontologyMetadataSha256": "8617b83a911f68a62d1c9c6b0ba19afcc5412c3d2d63853626ed7fd3a7a717e0",
+  "sdkTreeSha256": "8485a5fe70f22d817761b661f5d7d38d8329e97a6e1c386bce5608a89f956eef",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "7270133b681d0833a3bdf15cce7673da140617a58457554a9b7655e676a6d9f4"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "b58c3d193d9eabc1cd620e4448a9793eb7182212341c4343381731e910166675"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "31f13d4073b4e602e676a346dbca880617b0c36630defa31fb7ad9376a7a6012"
+    },
+    {
+      "path": "sdk/ontology/actions/conductDopingScreening.ts",
+      "sha256": "201c201660173c894c5e36933a242a052c3c9b6f5ad2f68b7ce77b8ae316b46b"
+    },
+    {
+      "path": "sdk/ontology/actions/finalizeEventRegistry.ts",
+      "sha256": "8ca4db82685604ea87243d76ba2ff1543a50e6d761ed2d5d6874978fb8d2d7b4"
+    },
+    {
+      "path": "sdk/ontology/actions/issueOfficialRuling.ts",
+      "sha256": "7843cfa87daed93b76360cea94b0bf390f7b759b6fb4a605e6bbe14a43a1c1f7"
+    },
+    {
+      "path": "sdk/ontology/actions/registerParticipant.ts",
+      "sha256": "0a7f6b57aa2f1c1586ca7ddbb219531cd251358533c26c3104996c968acdd712"
+    },
+    {
+      "path": "sdk/ontology/actions/sealAuditLedgerEntry.ts",
+      "sha256": "173d4b6dfc1bd8fd4cd23479383ec9874d3886142a0c479e7a0deba158d77234"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "50e9c4f3e29134995f7da59f2c847f8f54256e41d804de4d6b81c3816dd1a716"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "3fac49392a91c5c65d56019476f0741c99e876aea60ad30ff4a8329d25d2340b"
+    },
+    {
+      "path": "sdk/ontology/objects/AntiDopingScreening.ts",
+      "sha256": "8d2de2ab2b3b7c86245f2b31b0f6627cbcbbc9c969a318623e3dd617968b4dfc"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "17cb8460f6479b0be521e10dd00d09d5e4bc919125608755c5140a61a8ec88e7"
+    },
+    {
+      "path": "sdk/ontology/objects/EventRegistry.ts",
+      "sha256": "a1008d823b6f491d63fd2fd6817dcb999d7177f07115fdb9d96b33025f416869"
+    },
+    {
+      "path": "sdk/ontology/objects/OfficialRuling.ts",
+      "sha256": "3089a3c5dd4d760a5f8f7bb808076b25387f11db1ed81ab55aa2ad98e341203e"
+    },
+    {
+      "path": "sdk/ontology/objects/OfficiatingAssessment.ts",
+      "sha256": "5bb86e19c9a865b3997471d4984a79fe33938fceb7d65e29eb9b84f73705c24b"
+    },
+    {
+      "path": "sdk/ontology/objects/ParticipantIntake.ts",
+      "sha256": "28fe84f3ce2ff8f576cecf9363e45b51d979666f19fdafd33ca9911d2f581903"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
