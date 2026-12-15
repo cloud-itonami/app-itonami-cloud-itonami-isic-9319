@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-9319
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.othersportsactivities.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-9319")
+  (:iri-base "https://itonami.cloud/ns/other-sports-activities#")
+
+  (class :other-sports-activities/ParticipantIntake
+    (:extends [:kotoba/Resource])
+    (:implements [:other-sports-activities/DomainGovernedArtifact])
+    (:primary-key :other-sports-activities/entityId)
+    (:required [:other-sports-activities/entityId :other-sports-activities/participantName :other-sports-activities/registrationDate :other-sports-activities/eligibilityScore :other-sports-activities/consentGranted :other-sports-activities/jurisdictionCode])
+    (:invariant "An event cannot transition to finalized governance phase unless all participant screenings are complete and all official rulings are issued.")
+    (:meaning "governor"))
+
+  (class :other-sports-activities/OfficiatingAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:other-sports-activities/DomainGovernedArtifact])
+    (:primary-key :other-sports-activities/entityId)
+    (:required [:other-sports-activities/entityId :other-sports-activities/assessmentDate :other-sports-activities/regulatoryStatus :other-sports-activities/violationCount :other-sports-activities/riskIndex :other-sports-activities/assessmentNotes])
+    (:invariant "A participant intake record must have consentGranted=true and eligibilityScore >= 0.0 before being linked to any anti-doping screening.")
+    (:meaning "invariant"))
+
+  (class :other-sports-activities/AntiDopingScreening
+    (:extends [:kotoba/Resource])
+    (:implements [:other-sports-activities/DomainGovernedArtifact])
+    (:primary-key :other-sports-activities/entityId)
+    (:required [:other-sports-activities/entityId :other-sports-activities/screeningDate :other-sports-activities/sampleType :other-sports-activities/substanceDetected :other-sports-activities/chainOfCustodyId :other-sports-activities/labCertificationLevel])
+    (:invariant "Every anti-doping screening must have a non-empty chainOfCustodyId and labCertificationLevel set before the substanceDetected field can be p")
+    (:meaning "invariant"))
+
+  (class :other-sports-activities/OfficialRuling
+    (:extends [:kotoba/Resource])
+    (:implements [:other-sports-activities/DomainGovernedArtifact])
+    (:primary-key :other-sports-activities/entityId)
+    (:required [:other-sports-activities/entityId :other-sports-activities/rulingDate :other-sports-activities/rulingOutcome :other-sports-activities/appealWindowDays :other-sports-activities/finalized :other-sports-activities/governingBodyCode])
+    (:invariant "An official ruling cannot be marked finalized=true until appealWindowDays has elapsed since rulingDate.")
+    (:meaning "invariant"))
+
+  (class :other-sports-activities/EventRegistry
+    (:extends [:kotoba/Resource])
+    (:implements [:other-sports-activities/DomainGovernedArtifact])
+    (:primary-key :other-sports-activities/entityId)
+    (:required [:other-sports-activities/entityId :other-sports-activities/eventName :other-sports-activities/eventDate :other-sports-activities/venueLocation :other-sports-activities/participantCount :other-sports-activities/governancePhase])
+    (:invariant "An audit ledger entry with immutable=true must have a valid ledgerHash; any modification attempt after sealing must be rejected.")
+    (:meaning "invariant"))
+
+  (class :other-sports-activities/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:other-sports-activities/DomainGovernedArtifact])
+    (:primary-key :other-sports-activities/entityId)
+    (:required [:other-sports-activities/entityId :other-sports-activities/actionTimestamp :other-sports-activities/actorIdentity :other-sports-activities/actionType :other-sports-activities/ledgerHash :other-sports-activities/immutable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Immutable audit trail entry recording state transitions and governance actions."))
+
+  (relation :other-sports-activities/eventHasParticipant
+    (:from :other-sports-activities/EventRegistry)
+    (:to :other-sports-activities/ParticipantIntake)
+    (:foreign-key :other-sports-activities/entityId))
+
+  (relation :other-sports-activities/participantHasScreening
+    (:from :other-sports-activities/ParticipantIntake)
+    (:to :other-sports-activities/AntiDopingScreening)
+    (:foreign-key :other-sports-activities/entityId))
+
+  (relation :other-sports-activities/participantHasAssessment
+    (:from :other-sports-activities/ParticipantIntake)
+    (:to :other-sports-activities/OfficiatingAssessment)
+    (:foreign-key :other-sports-activities/entityId))
+
+  (relation :other-sports-activities/eventHasRuling
+    (:from :other-sports-activities/EventRegistry)
+    (:to :other-sports-activities/OfficialRuling)
+    (:foreign-key :other-sports-activities/entityId))
+
+  (relation :other-sports-activities/rulingHasLedgerEntry
+    (:from :other-sports-activities/OfficialRuling)
+    (:to :other-sports-activities/AuditLedgerEntry)
+    (:foreign-key :other-sports-activities/entityId))
+
+  (action :other-sports-activities/register-participant
+    (:target :other-sports-activities/ParticipantIntake)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new participant intake record with eligibility validation and consent capture."))
+
+  (action :other-sports-activities/conduct-doping-screening
+    (:target :other-sports-activities/AntiDopingScreening)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record an anti-doping screening result linked to a participant, enforcing chain-of-custody integrity."))
+
+  (action :other-sports-activities/issue-official-ruling
+    (:target :other-sports-activities/OfficialRuling)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Finalize an official ruling for an event or participant, setting the appeal window and governing body."))
+
+  (action :other-sports-activities/finalize-event-registry
+    (:target :other-sports-activities/EventRegistry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition an event registry entry to finalized governance phase, locking further participant modifications."))
+
+  (action :other-sports-activities/seal-audit-ledger-entry
+    (:target :other-sports-activities/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark an audit ledger entry as immutable, computing and verifying its cryptographic hash."))
+
+)
