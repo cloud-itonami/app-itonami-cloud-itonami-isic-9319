@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/other-sports-activities-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/isic-9319-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-931-v1';
 /**

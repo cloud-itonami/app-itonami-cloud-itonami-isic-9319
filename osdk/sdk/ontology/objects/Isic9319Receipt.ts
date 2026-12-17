@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ParticipantIntake } from './ParticipantIntake.js';
+import type { Isic9319SchemeEntry } from './Isic9319SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AntiDopingScreening {
+export namespace Isic9319Receipt {
   export type PropertyKeys =
-    | 'chainOfCustodyId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'labCertificationLevel'
-    | 'sampleType'
-    | 'screeningDate'
-    | 'substanceDetected'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly parentParticipant: $SingleLinkAccessor<ParticipantIntake>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic9319SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ChainOfCustodyId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly chainOfCustodyId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace AntiDopingScreening {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,27 +70,39 @@ export namespace AntiDopingScreening {
     /**
      *   property status: active
      *
-     *   display name: 'LabCertificationLevel'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly labCertificationLevel: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SampleType'
+     *   display name: 'ReceiptId'
      */
-    readonly sampleType: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ScreeningDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly screeningDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubstanceDetected'
+     *   display name: 'RootCid'
      */
-    readonly substanceDetected: $PropType['boolean'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace AntiDopingScreening {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AntiDopingScreening, AntiDopingScreening.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic9319Receipt, Isic9319Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AntiDopingScreening.Props = keyof AntiDopingScreening.Props,
-  > = $Osdk.Instance<AntiDopingScreening, OPTIONS, K>;
+    K extends keyof Isic9319Receipt.Props = keyof Isic9319Receipt.Props,
+  > = $Osdk.Instance<Isic9319Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AntiDopingScreening.Props = keyof AntiDopingScreening.Props,
+    K extends keyof Isic9319Receipt.Props = keyof Isic9319Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AntiDopingScreening extends $ObjectTypeDefinition {
+export interface Isic9319Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AntiDopingScreening';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic9319Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AntiDopingScreening.ObjectSet;
-    props: AntiDopingScreening.Props;
-    linksType: AntiDopingScreening.Links;
-    strictProps: AntiDopingScreening.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'AntiDopingScreening';
-    description: 'Anti-doping control screening result for a participant at a given event.';
-    displayName: 'Anti-Doping Screening';
+    objectSet: Isic9319Receipt.ObjectSet;
+    props: Isic9319Receipt.Props;
+    linksType: Isic9319Receipt.Links;
+    strictProps: Isic9319Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic9319Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-9319.';
+    displayName: 'ISIC-9319 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface AntiDopingScreening extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentParticipant: $ObjectMetadata.Link<ParticipantIntake, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic9319SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ChainOfCustodyId'
+       *   display name: 'CanonicalTargetId'
        */
-      chainOfCustodyId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface AntiDopingScreening extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +205,39 @@ export interface AntiDopingScreening extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LabCertificationLevel'
+       *   display name: 'OntologyVerificationState'
        */
-      labCertificationLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SampleType'
+       *   display name: 'ReceiptId'
        */
-      sampleType: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ScreeningDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      screeningDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubstanceDetected'
+       *   display name: 'RootCid'
        */
-      substanceDetected: $PropertyDef<'boolean', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface AntiDopingScreening extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.AntiDopingScreening';
+    rid: 'ri.Isic9319Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AntiDopingScreening = {
+export const Isic9319Receipt = {
   type: 'object',
-  apiName: 'AntiDopingScreening',
+  apiName: 'Isic9319Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AntiDopingScreening',
+    rid: 'ri.Isic9319Receipt',
   },
-} satisfies AntiDopingScreening & { internalDoNotUseMetadata: { rid: string } } as AntiDopingScreening;
+} satisfies Isic9319Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic9319Receipt;
