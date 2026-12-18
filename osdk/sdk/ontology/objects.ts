@@ -1,6 +1,6 @@
-export { AntiDopingScreening } from './objects/AntiDopingScreening.js';
-export { AuditLedgerEntry } from './objects/AuditLedgerEntry.js';
-export { EventRegistry } from './objects/EventRegistry.js';
-export { OfficialRuling } from './objects/OfficialRuling.js';
-export { OfficiatingAssessment } from './objects/OfficiatingAssessment.js';
-export { ParticipantIntake } from './objects/ParticipantIntake.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic9319ConceptNode } from './objects/Isic9319ConceptNode.js';
+export { Isic9319CrosswalkEdge } from './objects/Isic9319CrosswalkEdge.js';
+export { Isic9319Receipt } from './objects/Isic9319Receipt.js';
+export { Isic9319SchemeEntry } from './objects/Isic9319SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
